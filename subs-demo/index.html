@@ -212,6 +212,7 @@ button { cursor: pointer; }
 .money-wrap.big-wrap .input { padding-left: 44px; }
 .money-wrap.big-wrap.sym-after .input { padding-left: 14px; padding-right: 54px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.two.fit { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); row-gap: 0; }
 .choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .choice button { border: 2px solid var(--line-2); background: var(--surface); border-radius: 14px; padding: 14px; font-weight: 800; text-align: left; min-height: 56px;
   display: flex; align-items: center; gap: 10px; }
@@ -1824,7 +1825,7 @@ window.SUB_STR = {
       <fieldset class="field plain"><legend class="lbl">${te("remindWhat")}</legend>
         <label class="toggle"><input type="checkbox" id="ics-ren" data-set="settings.icsRenewals" ${st.icsRenewals ? "checked" : ""}>${te("remindRenewals")}</label>
         <label class="toggle"><input type="checkbox" id="ics-can" data-set="settings.icsCancel" ${st.icsCancel ? "checked" : ""}>${te("remindCancel")}</label></fieldset>
-      <div class="two"><div class="field"><label for="ics-alarm">${te("remindAlarm")}</label>${sel("ics-alarm", "settings.alarm", ["d1", "d2", "d3", "d0", "none"].map((k) => [k, t("alarm_" + k)]), st.alarm)}</div>
+      <div class="two fit"><div class="field"><label for="ics-alarm">${te("remindAlarm")}</label>${sel("ics-alarm", "settings.alarm", ["d1", "d2", "d3", "d0", "none"].map((k) => [k, t("alarm_" + k)]), st.alarm)}</div>
       <div class="field"><label for="ics-months">${te("remindMonths")}</label>${sel("ics-months", "settings.months", [[3, t("months3")], [6, t("months6")], [12, t("months12")]], st.months)}</div></div>
       <p class="count" data-testid="icsCount">${n ? te("remindCount", { n }) : te("remindEmpty")}</p>
       <div class="btn-row"><button class="btn primary big" data-act="icsSave" ${n ? "" : "disabled"}>${icon("download")}${te("remindSave")}</button>${canShare && n ? `<button class="btn big" data-act="icsShare">${icon("share")}${te("remindShare")}</button>` : ""}</div>
@@ -1876,9 +1877,9 @@ window.SUB_STR = {
       <div class="field"><label for="s-pos">${te("setSymbolPos")}</label>${sel("s-pos", "settings.symbolPos", [["auto", t("posAuto")], ["before", t("posBefore")], ["after", t("posAfter")]], st.symbolPos)}</div></div>
       <div class="field narrow"><label for="s-dec">${te("setDecimals")}</label>${sel("s-dec", "settings.decimals", [[2, t("dec2")], [0, t("dec0")]], st.decimals)}</div>` : "";
     return `<div class="grid"><div class="col"><section class="panel" aria-labelledby="s-look"><h2 id="s-look">${te("setLook")}</h2>
-      <div class="two"><div class="field"><label for="s-cur">${te("setCurrency")}</label>${sel("s-cur", "settings.currency", curOpts, st.currency)}</div>
+      <div class="two fit"><div class="field"><label for="s-cur">${te("setCurrency")}</label>${sel("s-cur", "settings.currency", curOpts, st.currency)}</div>
       <div class="field"><label for="s-nf">${te("setNumber")}</label>${sel("s-nf", "settings.numberFormat", nf, st.numberFormat)}</div></div>${custom}
-      <div class="two"><div class="field"><label for="s-date">${te("setDates")}</label>${sel("s-date", "settings.dateStyle", [["md", t("dateMd")], ["dm", t("dateDm")]], st.dateStyle)}</div>
+      <div class="two fit"><div class="field"><label for="s-date">${te("setDates")}</label>${sel("s-date", "settings.dateStyle", [["md", t("dateMd")], ["dm", t("dateDm")]], st.dateStyle)}</div>
       <div class="field"><label for="s-theme">${te("setTheme")}</label>${sel("s-theme", "settings.theme", [["auto", t("themeAuto")], ["light", t("themeLight")], ["dark", t("themeDark")]], st.theme)}</div></div>
       <div class="field"><span class="lbl" id="pal-l">${te("setPalette")}</span><div class="pal" role="group" aria-labelledby="pal-l" aria-describedby="pal-h">${PALETTES.map(([id, k, sw]) => `<button type="button" class="pal-btn" data-act="palette" data-v="${id}" aria-pressed="${st.palette === id}"><i style="background:${sw[0]}"><b style="background:${sw[1]}"></b></i><span>${te(k)}</span></button>`).join("")}</div><span class="hint" id="pal-h">${te("palHint")}</span></div>
       <div class="field"><label for="s-lead">${te("setLead")}</label>${sel("s-lead", "settings.lead", [[1, t("lead1")], [2, t("lead2")]], st.lead)}</div>
@@ -1981,7 +1982,7 @@ window.SUB_STR = {
       <div id="f-trial-box" class="trial-box" ${tr ? "" : "hidden"}><div class="two"><div class="field"><label for="f-tend">${te("fTrialEnd")}</label><input type="date" class="input" id="f-tend" value="${esc(tr ? tr.end : "")}"></div>
         <div class="field"><label for="f-tcb">${te("fCancelBy")}</label><input type="date" class="input" id="f-tcb" value="${esc(tr ? tr.cancelBy : "")}" data-auto="${tr ? "" : "1"}" aria-describedby="f-tcb-h"></div></div>
         <p class="hint small" id="f-tcb-h">${te(lead === 1 ? "fCancelByHint" : "fCancelByHint2", { n: lead })} ${te("fTrialNote")}</p></div>
-      <div class="two"><div class="field"><label for="f-cat">${te("fCat")}</label>${sel("f-cat", "", C.CATS.map((c) => [c, catName(c)]), it ? it.cat : "other")}</div>
+      <div class="two fit"><div class="field"><label for="f-cat">${te("fCat")}</label>${sel("f-cat", "", C.CATS.map((c) => [c, catName(c)]), it ? it.cat : "other")}</div>
       <div class="field"><label for="f-paid">${te("fPaidBy")}</label><input class="input" id="f-paid" maxlength="60" list="paid-list" autocomplete="off" placeholder="${te("fPaidByPh")}" value="${esc(it ? it.paidBy : "")}" aria-describedby="f-paid-h">
         <datalist id="paid-list">${paidList.map((p) => `<option value="${esc(p)}"></option>`).join("")}</datalist><span class="hint" id="f-paid-h">${te("fPaidByHint")}</span></div></div>
       <fieldset class="field plain" id="f-status-box"${it ? "" : ' data-new="1"'}><legend class="lbl">${te("fStatus")}</legend><div class="seg-radio">${C.STATUSES.map((s) => `<label><input type="radio" name="f-status" value="${s}" ${status === s ? "checked" : ""}><span>${te("st_" + s)}</span></label>`).join("")}</div></fieldset>
